@@ -1,0 +1,50 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+}
+
+@model List<StudentPortal.Web.Models.Entities.Student>
+
+<div class="row mb-3 mt-3">
+    <div class="col-md-6">
+        <form asp-controller="Students" asp-action="List" method="get" class="d-flex">
+            <input type="text"
+                   name="searchString"
+                   value="@ViewData["CurrentFilter"]"
+                   class="form-control me-2"
+                   placeholder="Search by name..." />
+
+            <button type="submit" class="btn btn-outline-primary">Search</button>
+
+            <a asp-action="List" class="btn btn-link">Clear</a>
+        </form>
+    </div>
+</div>
+
+<h1>Students</h1>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Id</th>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Phone</th>
+        </tr>
+    </thead>
+    <tbody>
+    @foreach(var student in Model)
+    {
+        <tr>
+            <td>@student.Id</td>
+            <td>@student.Name</td>
+            <td>@student.Email</td>
+            <td>@student.Phone</td>
+            <td>
+                <a class=" btn btn-primary" asp-controller="Students" asp-action="Edit" asp-route-id="@student.Id">Edit</a>
+            </td>
+        </tr>
+    }
+    </tbody>
+</table>
